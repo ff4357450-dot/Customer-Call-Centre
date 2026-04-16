@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Call Center Queue</title>
+    <meta name="description" content="A visual simulation of a Call Center queue using two stacks logic.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Call Center </h1>
+            <p> Queue Simulation using Two Stacks</p>
+        </header>
+
+        <!-- Analytics Dashboard -->
+        <div class="dashboard grid-panel">
+            <div class="stat-card">
+                <div class="stat-title">Avg Wait Time</div>
+                <div class="stat-value" id="stat-wait-time">0s</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Current Queue</div>
+                <div class="stat-value" id="stat-queue-size">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Calls Handled</div>
+                <div class="stat-value" id="stat-handled">0</div>
+            </div>
+        </div>
+
+        <div class="controls-panel glass-panel">
+            <div class="input-group">
+                <input type="text" id="caller-name" placeholder="Enter caller name (e.g., Alice)" autocomplete="off">
+                <button id="btn-enqueue" class="btn primary">Manual Enqueue</button>
+            </div>
+            
+            <div class="toggle-group">
+                <span class="toggle-label">Automatic</span>
+                <label class="switch">
+                  <input type="checkbox" id="auto-traffic-toggle">
+                  <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div id="status-message" class="status-message">Ready for operations.</div>
+
+        <!-- Two Stacks Visualization -->
+        <div class="visualization-area">
+            <div class="stack-container glass-panel">
+                <div class="stack-header">
+                    <h2>Stack 1 (Inbox)</h2>
+                    <span class="badge" id="s1-count">0</span>
+                </div>
+                <div class="stack" id="stack-1">
+                    <!-- Calls enter here -->
+                </div>
+                <div class="stack-base"></div>
+            </div>
+
+            <div class="transfer-indicator">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transfer-icon" id="transfer-icon">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </div>
+
+            <div class="stack-container glass-panel">
+                <div class="stack-header">
+                    <h2>Stack 2 (Outbox)</h2>
+                    <span class="badge" id="s2-count">0</span>
+                </div>
+                <div class="stack" id="stack-2">
+                    <!-- Calls transfer here -->
+                </div>
+                <div class="stack-base"></div>
+            </div>
+        </div>
+
+        <div class="footer-panels">
+            <!-- Active Agents -->
+            <div class="agents-panel glass-panel flex-1">
+                <h2>Service Agents</h2>
+                <div class="agents-grid" id="agents-grid">
+                    <!-- Agents populated by JS -->
+                </div>
+            </div>
+
+            <!-- Recently Processed -->
+            <div class="log-panel glass-panel flex-1">
+                <h2>Call Log</h2>
+                <div class="log-list" id="processed-list">
+                    <!-- Processed calls show here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container for visual floating animations -->
+    <div id="animation-layer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
